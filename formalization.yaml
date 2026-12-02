@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1129: Optimal Canonical Nodes for 3-Point Lagrange Interpolation"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of Bernstein's 1931 theorem for
+    Erdős Problem 1129 (`variants.three_nodes`): among all 3-node canonical interpolation
+    sets in [-1, 1], the unique minimiser of the Lebesgue constant is (-1, 0, 1), and its
+    Lebesgue constant equals 5 / 4. The proof expands the 3-node Lebesgue function explicitly,
+    establishes the universal lower bound 5 / 4 ≤ Λ(y) for every 3-point node set y in [-1, 1]
+    by evaluating L_y at the two interior midpoints (y 0 + y 1) / 2 and (y 1 + y 2) / 2,
+    computes Λ(-1, 0, 1) = 5 / 4 exactly by completing the square on [-1, 0] and [0, 1], and
+    deduces uniqueness among canonical node sets (-1, a, 1) from the midpoint inequalities.
+    The statement and all five supporting definitions match
+    Erdos1129.erdos_1129.variants.three_nodes in google-deepmind/formal-conjectures at
+    pinned commit fd5737c67684dc91279cdb2d54f7627e5e924b3c verbatim.
+  authors:
+    - "Drew Garman (@idirectships)"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman (@idirectships)"
+
+classification:
+  arxiv: ["math.CA", "math.NA"]
+  msc2020: ["41A05", "41A10"]
+
+sources:
+  - title: "Sur la limitation des valeurs d'un polynôme P_n(x) de degré n sur tout un segment par ses valeurs en (n+1) points du segment"
+    authors:
+      - "Sergei Bernstein"
+    type: "article"
+    location: "Izv. Akad. Nauk SSSR 7 (1931), 1025-1050"
+    relationship: "formalizes"
+    note: "Formalizes the n = 3 optimal canonical interpolation node theorem and exact Lebesgue constant 5 / 4."
+    author_endorsement: "n/a"
+  - title: "Optimal cubic Lagrange interpolation: Extremal node systems with minimal Lebesgue constant"
+    authors:
+      - "Heinz-Joachim Rack"
+      - "Róbert Vajda"
+    type: "article"
+    location: "Stud. Univ. Babeş-Bolyai Math. 60 (2015), 151-171"
+    relationship: "background"
+    note: "Section 2 presents the n = 3 canonical minimiser (-1, 0, 1) with Lebesgue constant 5 / 4."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 1129 (Formal Conjectures statement erdos_1129.variants.three_nodes)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/1129"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/fd5737c67684dc91279cdb2d54f7627e5e924b3c/FormalConjectures/ErdosProblems/1129.lean"
+    relationship: "adapts"
+    note: "Pinned to commit fd5737c67684dc91279cdb2d54f7627e5e924b3c. Reproduces IsNodeSet, lebesgueFunction, lebesgueConstant, IsCanonical, IsMinimiser, and erdos_1129.variants.three_nodes verbatim on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Erdos1129.erdos_1129.variants.three_nodes completely with zero sorries, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    Higher-degree and general-n variants in 1129.lean are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
+  notes: >-
+    All five definitions and the theorem signature were audited byte-for-byte against
+    upstream FormalConjectures/ErdosProblems/1129.lean at commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c; all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None. Erdos1129.erdos_1129.variants.three_nodes and its five supporting definitions
+    are reproduced verbatim from FormalConjectures/ErdosProblems/1129.lean at pinned commit
+    fd5737c67684dc91279cdb2d54f7627e5e924b3c using only standard Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified byte-for-byte statement and definition correspondence against
+    FormalConjectures/ErdosProblems/1129.lean, confirmed zero warnings/errors under
+    lake --wfail build Erdos1129 Solution, and verified #print axioms reports only
+    [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos1129"
+  statements:
+    - source: "Erdős Problem 1129 / FormalConjectures 1129.lean three_nodes"
+      lean: "Erdos1129.erdos_1129.variants.three_nodes"
+      module: "Erdos1129"
+      status: "proved"
+      note: "Exact match to upstream signature; proved via midpoint lower bounds and exact quadratic maximization."
+
+acknowledgements: "Built with Lean 4 and Mathlib."

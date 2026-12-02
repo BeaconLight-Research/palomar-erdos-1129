@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1129.erdos_1129.variants.three_nodes"
+  ],
+  "definition_names": [
+    "Erdos1129.IsNodeSet",
+    "Erdos1129.lebesgueFunction",
+    "Erdos1129.lebesgueConstant",
+    "Erdos1129.IsCanonical",
+    "Erdos1129.IsMinimiser"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
